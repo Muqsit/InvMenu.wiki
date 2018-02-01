@@ -26,8 +26,7 @@ class A {
     }
 
     public function onServerSelectorTransaction(Player $player, Item $itemClickedOn) : bool{
-        [$ip, $port] = explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.withinvmenu.plugin:19132"));
-        $player->transfer($ip, $port);
+        $player->transfer(...explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.withinvmenu.plugin:19132")));
         return true;
     }
 

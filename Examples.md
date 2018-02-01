@@ -1,6 +1,6 @@
 ### Server-selector GUI
 ```php
-class A {
+class Example {
 
     /** @var InvMenu */
     private $menu;
@@ -32,6 +32,44 @@ class A {
 
     public function onCommand(CommandSender $issuer, Command $cmd, string $label, array $args) : bool{
         $this->menu->send($issuer);
+        return true;
+    }
+}
+```
+
+### Recursive GUI inventories!
+```
+class Example {
+
+    /** @var InvMenu */
+    private $menu1;
+
+    /** @var InvMenu */
+    private $menu2;
+
+    public function __construct(){
+        $this->menu1 = InvMenu::create(InvMenu::TYPE_CHEST)
+            ->readonly()
+            ->setName("Menu #1")
+            ->setListener([$this, "onUseFirstMenu"]);
+        $this->menu1->getInventory()->addItem(Item::get(Item::DIAMOND)->setCustomName(TextFormat::RED."Click ME!"));
+
+        $this->menu2 = InvMenu::create(InvMenu::TYPE_CHEST)
+            ->readonly()
+            ->setName("Menu #1")
+            ->setListener([$this, "onUseSecondMenu"]);
+        $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED."Click ME!"));
+    }
+
+    public function onUseFirstMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : bool{
+        $player->removeWindow($inventoryAction->getInventory());
+        $this->menu2->send($player);
+        return true;
+    }
+
+    public function onUseSecondMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : bool{
+        $player->removeWindow($inventoryAction->getInventory());
+        $this->menu1->send($player);
         return true;
     }
 }

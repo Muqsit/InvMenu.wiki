@@ -38,7 +38,7 @@ class Example {
 ```
 
 ### Recursive GUI inventories!
-```
+```php
 class Example {
 
     /** @var InvMenu */
@@ -56,7 +56,7 @@ class Example {
 
         $this->menu2 = InvMenu::create(InvMenu::TYPE_CHEST)
             ->readonly()
-            ->setName("Menu #1")
+            ->setName("Menu #2")
             ->setListener([$this, "onUseSecondMenu"]);
         $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED."Click ME!"));
     }

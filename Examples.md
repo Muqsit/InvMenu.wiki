@@ -72,5 +72,10 @@ class Example {
         $this->menu1->send($player);
         return true;
     }
+
+    public function onCommand(CommandSender $issuer, Command $cmd, string $label, array $args) : bool{
+        $this->menu1->send($issuer);
+        return true;
+    }
 }
 ```

@@ -26,7 +26,7 @@ class Example {
     }
 
     public function onServerSelectorTransaction(Player $player, Item $itemClickedOn) : bool{
-        $player->transfer(...explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.withinvmenu.plugin:19132")));
+        $player->transfer(...explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.onthefallbackserv.er:19132")));
         return true;
     }
 

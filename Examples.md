@@ -5,24 +5,21 @@ class Example {
     /** @var InvMenu */
     private $menu;
 
-    public function __construct(){
+    public function __construct(string $name){
         $this->menu = InvMenu::create(InvMenu::TYPE_CHEST)
             ->readonly()
-            ->setName("Server Selector")
+            ->setName($name)
             ->setListener([$this, "onServerSelectorTransaction"])//you can call class functions this way
             ->onInventoryClose(function(Player $player) : void{
                 $player->sendMessage(TextFormat::GREEN."You are being transferred...");
             });
-
-        $this->menu->getInventory()->addItem($this->createServerSelector(Item::get(Item::DIAMOND_PICKAXE), "play.onmyserverplea.se", 19132));
-        $this->menu->getInventory()->addItem($this->createServerSelector(Item::get(Item::IRON), "play.onmyserverplea.se", 19133));
     }
 
-    public function createServerSelector(Item $item, string $address, int $port) : Item{
+    public function addServerToList(Item $item, string $address, int $port) : void{
         $nbt = $item->getNamedTag();
         $nbt->setByte("Server", $address.":".$port);
         $item->setNamedTagEntry($nbt->getByte("Server"));
-        return $item;
+        $this->menu->addItem($item);
     }
 
     public function onServerSelectorTransaction(Player $player, Item $itemClickedOn) : bool{
@@ -30,11 +27,50 @@ class Example {
         return true;
     }
 
-    public function onCommand(CommandSender $issuer, Command $cmd, string $label, array $args) : bool{
-        $this->menu->send($issuer);
-        return true;
+    public function sendTo(Player $player) : void{
+        $this->menu->send($player);
     }
 }
+
+$selector = new Example("Server Selector");
+$selector->addServerToList(Item::get(Item::DIAMOND_PICKAXE), "play.onmyserverplea.se", 19132);
+$selector->addServerToList(Item::get(Item::IRON), "play.onmyserverplea.se", 19133);
+
+/** @var Player $player */
+$selector->sendTo($player);
+```
+
+### Close an inventory when player clicks an item!
+```php
+class Example {
+
+    /** @var InvMenu */
+    private $menu;
+
+    public function __construct(string $name){
+        $this->menu = InvMenu::create(InvMenu::TYPE_CHEST)
+            ->readonly()
+            ->setName($name)
+            ->setListener([$this, "onTransaction"]);
+        $this->menu->getInventory()->addItem(Item::get(Item::CHEST)->setCustomName(TextFormat::BOLD.TextFormat::RED.'CLICK ME!'.TextFormat::RESET);
+    }
+
+    public function onTransaction(Player $player, Item $itemTakenOut, Item $itemPutIn, SlotChangeAction $inventoryAction) : bool{
+        if($itemTakenOut->isNull()){
+            $player->removeWindow($inventoryAction->getInventory());
+        }
+        return true;
+    }
+
+    public function sendTo(Player $player) : void{
+        $this->menu->send($player);
+    }
+}
+
+$example = new Example("Take the chest out of me!");
+
+/** @var Player */
+$example->sendTo($player);
 ```
 
 ### Recursive GUI inventories!
@@ -47,16 +83,16 @@ class Example {
     /** @var InvMenu */
     private $menu2;
 
-    public function __construct(){
+    public function __construct(string $menu1name, string $menu2name){
         $this->menu1 = InvMenu::create(InvMenu::TYPE_CHEST)
             ->readonly()
-            ->setName("Menu #1")
+            ->setName($menu1name)
             ->setListener([$this, "onUseFirstMenu"]);
         $this->menu1->getInventory()->addItem(Item::get(Item::DIAMOND)->setCustomName(TextFormat::RED."Click ME!"));
 
         $this->menu2 = InvMenu::create(InvMenu::TYPE_CHEST)
             ->readonly()
-            ->setName("Menu #2")
+            ->setName($menu2name)
             ->setListener([$this, "onUseSecondMenu"]);
         $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED."Click ME!"));
     }
@@ -73,9 +109,13 @@ class Example {
         return true;
     }
 
-    public function onCommand(CommandSender $issuer, Command $cmd, string $label, array $args) : bool{
-        $this->menu1->send($issuer);
-        return true;
+    public function sendTo(Player $player) : void{
+        $this->menu1->send($player);
     }
 }
+
+$example = new Example("Menu #1", "Menu #2");
+
+/** @var Player $player */
+$example->sendTo($player);
 ```

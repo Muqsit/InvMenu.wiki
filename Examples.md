@@ -56,7 +56,7 @@ class Example {
     }
 
     public function onTransaction(Player $player, Item $itemTakenOut, Item $itemPutIn, SlotChangeAction $inventoryAction) : bool{
-        if($itemTakenOut->isNull()){
+        if(!$itemTakenOut->isNull()){
             $player->removeWindow($inventoryAction->getInventory());
         }
         return true;

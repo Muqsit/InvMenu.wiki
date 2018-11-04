@@ -1,6 +1,6 @@
 ### Server-selector GUI
 ```php
-class Example {
+class Example{
 
     /** @var InvMenu */
     private $menu;
@@ -42,7 +42,7 @@ $selector->sendTo($player);
 
 ### Close an inventory when player clicks an item!
 ```php
-class Example {
+class Example{
 
     /** @var InvMenu */
     private $menu;
@@ -75,7 +75,7 @@ $example->sendTo($player);
 
 ### Recursive GUI inventories!
 ```php
-class Example {
+class Example{
 
     /** @var InvMenu */
     private $menu1;

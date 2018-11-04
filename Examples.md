@@ -121,7 +121,7 @@ $example->sendTo($player);
 ```
 
 ### Trash Can
-```
+```php
 class Trashcan{
 
     /** @var InvMenu */

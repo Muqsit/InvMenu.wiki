@@ -119,3 +119,39 @@ $example = new Example("Menu #1", "Menu #2");
 /** @var Player $player */
 $example->sendTo($player);
 ```
+
+### Trash Can
+```
+class Trashcan{
+
+    /** @var InvMenu */
+    private static $menu;
+
+    public static function getTrashcanMenu() : InvMenu{
+        return self::$menu ?? (self::$menu = self::createMenuInstance());
+    }
+
+    private static function createMenuInstance() : InvMenu{
+        return InvMenu::create(InvMenu::TYPE_CHEST)
+            ->setName("Trash Can")
+            ->sessionize()
+            ->setInventoryCloseListener(Trashcan::class . "::dispose");
+    }
+
+    public static function dispose(Player $player, BaseFakeInventory $inventory) : void{
+        $items_count = 0;
+        foreach($inventory->getContents() as $item){
+            $items_count += $item->getCount();
+        }
+
+        if($items_count > 0){
+            $inventory->clearAll();
+            $player->sendMessage("You disposed " . $items_count . " items!");
+        }
+    }
+
+    public static function send(Player $player) : void{
+        self::getTrashMenu()->send($player);
+    }
+}
+```

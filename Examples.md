@@ -145,7 +145,7 @@ class Trashcan{
         }
 
         if($items_count > 0){
-            $inventory->clearAll();
+            $inventory->clearAll(false);
             $player->sendMessage("You disposed " . $items_count . " items!");
         }
     }

@@ -155,5 +155,6 @@ class Trashcan{
     }
 }
 
+/** @var Player $player */
 Trashcan::send($player);
 ```

@@ -154,4 +154,6 @@ class Trashcan{
         self::getTrashMenu()->send($player);
     }
 }
+
+Trashcan::send($player);
 ```

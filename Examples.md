@@ -1,6 +1,6 @@
 ### Server-selector GUI
 ```php
-class Example{
+class ServerSelectorGUI{
 
     /** @var InvMenu */
     private $menu;
@@ -32,12 +32,12 @@ class Example{
     }
 }
 
-$selector = new Example("Server Selector");
-$selector->addServerToList(Item::get(Item::DIAMOND_PICKAXE), "play.onmyserverplea.se", 19132);
-$selector->addServerToList(Item::get(Item::IRON), "play.onmyserverplea.se", 19133);
+$gui = new ServerSelectorGUI("Server Selector");
+$gui->addServerToList(Item::get(Item::DIAMOND_PICKAXE), "play.onmyserverplea.se", 19132);
+$gui->addServerToList(Item::get(Item::IRON), "play.onmyserverplea.se", 19133);
 
 /** @var Player $player */
-$selector->sendTo($player);
+$gui->sendTo($player);
 ```
 
 ### Close an inventory when player clicks an item!

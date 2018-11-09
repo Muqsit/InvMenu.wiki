@@ -11,13 +11,13 @@ class ServerSelectorGUI{
             ->setName($name)
             ->setListener([$this, "onServerSelectorTransaction"])//you can call class functions this way
             ->onInventoryClose(function(Player $player) : void{
-                $player->sendMessage(TextFormat::GREEN."You are being transferred...");
+                $player->sendMessage(TextFormat::GREEN . "You are being transferred...");
             });
     }
 
     public function addServerToList(Item $item, string $address, int $port) : void{
         $nbt = $item->getNamedTag();
-        $nbt->setByte("Server", $address.":".$port);
+        $nbt->setByte("Server", $address . ":" . $port);
         $item->setNamedTagEntry($nbt->getByte("Server"));
         $this->menu->addItem($item);
     }
@@ -52,7 +52,7 @@ class Example{
             ->readonly()
             ->setName($name)
             ->setListener([$this, "onTransaction"]);
-        $this->menu->getInventory()->addItem(Item::get(Item::CHEST)->setCustomName(TextFormat::BOLD.TextFormat::RED.'CLICK ME!'.TextFormat::RESET);
+        $this->menu->getInventory()->addItem(Item::get(Item::CHEST)->setCustomName(TextFormat::BOLD . TextFormat::RED . 'CLICK ME!' . TextFormat::RESET);
     }
 
     public function onTransaction(Player $player, Item $itemTakenOut, Item $itemPutIn, SlotChangeAction $inventoryAction) : bool{
@@ -88,13 +88,13 @@ class Example{
             ->readonly()
             ->setName($menu1name)
             ->setListener([$this, "onUseFirstMenu"]);
-        $this->menu1->getInventory()->addItem(Item::get(Item::DIAMOND)->setCustomName(TextFormat::RED."Click ME!"));
+        $this->menu1->getInventory()->addItem(Item::get(Item::DIAMOND)->setCustomName(TextFormat::RED . "Click ME!"));
 
         $this->menu2 = InvMenu::create(InvMenu::TYPE_CHEST)
             ->readonly()
             ->setName($menu2name)
             ->setListener([$this, "onUseSecondMenu"]);
-        $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED."Click ME!"));
+        $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED . "Click ME!"));
     }
 
     public function onUseFirstMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : bool{

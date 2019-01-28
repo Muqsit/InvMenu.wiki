@@ -1,5 +1,4 @@
-**BEFORE YOU TEST THIS CODE!**
-Don't forget to register the `InvMenuHandler` if you haven't already! Example on how to register `InvMenuHandler`:
+**BEFORE YOU TEST THIS CODE...** don't forget to register the `InvMenuHandler` if you haven't already! Example on how to register `InvMenuHandler`:
 ```php
 class MyPluginMainFile extends PluginBase{
 

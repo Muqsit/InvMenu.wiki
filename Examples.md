@@ -1,3 +1,16 @@
+**BEFORE YOU TEST THIS CODE!**
+Don't forget to register the `InvMenuHandler` if you haven't already! Example on how to register `InvMenuHandler`:
+```php
+class MyPluginMainFile extends PluginBase{
+
+    public function onEnable() : void{
+        if(InvMenuHandler::isRegistered()){
+            InvMenuHandler::register($this);
+        }
+    }
+}
+```
+
 ### Server-selector GUI
 ```php
 class ServerSelectorGUI{

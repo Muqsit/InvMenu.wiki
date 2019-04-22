@@ -29,8 +29,8 @@ class ServerSelectorGUI{
 
     public function addServerToList(Item $item, string $address, int $port) : void{
         $nbt = $item->getNamedTag();
-        $nbt->setByte("Server", $address . ":" . $port);
-        $item->setNamedTagEntry($nbt->getByte("Server"));
+        $nbt->setString("Server", $address . ":" . $port);
+        $item->setNamedTag($nbt);
         $this->menu->addItem($item);
     }
 

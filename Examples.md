@@ -3,7 +3,7 @@
 class MyPluginMainFile extends PluginBase{
 
     public function onEnable() : void{
-        if(InvMenuHandler::isRegistered()){
+        if(!InvMenuHandler::isRegistered()){
             InvMenuHandler::register($this);
         }
     }

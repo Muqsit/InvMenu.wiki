@@ -22,7 +22,7 @@ class ServerSelectorGUI{
             ->readonly()
             ->setName($name)
             ->setListener([$this, "onServerSelectorTransaction"])//you can call class functions this way
-            ->onInventoryClose(function(Player $player) : void{
+            ->setInventoryCloseListener(function(Player $player) : void{
                 $player->sendMessage(TextFormat::GREEN . "You are being transferred...");
             });
     }

@@ -16,7 +16,7 @@ InvMenu v3.0 is a major rewrite of InvMenu v2.0!
 - `InvMenuHandler::registerMenuType(MenuMetadata $type)` is the new way to create custom inventory instances. See `InvMenuHandler::registerDefaultMenuTypes()` to find out how to do that. You no longer need to create classes for registering brewing and other inventories that aren't provided by InvMenu. It only takes one line now!
 - `PlayerManager::get($player)->getCurrentMenu()` — A utility method to get the `InvMenu` instance of the `InvMenu` instance linked with the inventory the player is currently viewing. Returns `InvMenu|null`.
 
-### Migration from InvMenu v2.0 to InvMenu v3.0
+### Migrating from InvMenu v2.0 to InvMenu v3.0
 - `InvMenu::sessionize()` has been removed. To create sessionized InvMenu instances, create InvMenu using `InvMenu::createSessionized()` instead of `InvMenu::create()`.
 - `BaseFakeInventory`, `SingleBlockInventory` have been removed. In fact, all inventory classes have been removed. There only exists one now, and that is `InvMenuInventory`. There isn't necessarily any reason to create your own `InvMenuInventory` class anyway, now.
 - `InvMenu::create()`'s first parameter is no longer path to an inventory class extending `BaseFakeInventory`. It has been replaced by a registered `MenuMetadata` identifier. If you want to create a brewing inventory, you need to register it by calling `InvMenuHandler::registerMenuType()` where you'll need to pass a `MenuMetadata` object which contains a string identifier. That identifier can then be used in `InvMenu::create()`.

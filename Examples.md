@@ -144,9 +144,8 @@ class Trashcan{
     }
 
     private static function createMenuInstance() : InvMenu{
-        return InvMenu::create(InvMenu::TYPE_CHEST)
+        return InvMenu::createSessionized(InvMenu::TYPE_CHEST)
             ->setName("Trash Can")
-            ->sessionize()
             ->setInventoryCloseListener(Trashcan::class . "::dispose");
     }
 

@@ -34,9 +34,8 @@ class ServerSelectorGUI{
         $this->menu->addItem($item);
     }
 
-    public function onServerSelectorTransaction(Player $player, Item $itemClickedOn) : bool{
+    public function onServerSelectorTransaction(Player $player, Item $itemClickedOn) : void{
         $player->transfer(...explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.onthefallbackserv.er:19132")));
-        return true;
     }
 
     public function sendTo(Player $player) : void{
@@ -67,11 +66,10 @@ class Example{
         $this->menu->getInventory()->addItem(Item::get(Item::CHEST)->setCustomName(TextFormat::BOLD . TextFormat::RED . 'CLICK ME!' . TextFormat::RESET);
     }
 
-    public function onTransaction(Player $player, Item $itemTakenOut, Item $itemPutIn, SlotChangeAction $inventoryAction) : bool{
+    public function onTransaction(Player $player, Item $itemTakenOut, Item $itemPutIn, SlotChangeAction $inventoryAction) : void{
         if(!$itemTakenOut->isNull()){
             $player->removeWindow($inventoryAction->getInventory());
         }
-        return true;
     }
 
     public function sendTo(Player $player) : void{
@@ -109,16 +107,14 @@ class Example{
         $this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED . "Click ME!"));
     }
 
-    public function onUseFirstMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : bool{
+    public function onUseFirstMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : void{
         $player->removeWindow($inventoryAction->getInventory());
         $this->menu2->send($player);
-        return true;
     }
 
-    public function onUseSecondMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : bool{
+    public function onUseSecondMenu(Player $player, Item $ia, Item $ib, SlotChangeAction $inventoryAction) : void{
         $player->removeWindow($inventoryAction->getInventory());
         $this->menu1->send($player);
-        return true;
     }
 
     public function sendTo(Player $player) : void{

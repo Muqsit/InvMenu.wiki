@@ -8,6 +8,8 @@
 - [PlayerVaults](https://github.com/Muqsit/PlayerVaults)
 - [TradeGui](https://github.com/FurkanGM/TradeGui)
 
+## Some virions that rely on InvMenu
+- [InvMenuUtils](https://github.com/Muqsit/InvMenuUtils)
 
 ## Examples
 

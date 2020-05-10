@@ -1,7 +1,9 @@
 InvMenu v3.0 is a major rewrite of InvMenu v2.0!
 
+### Deprecated methods
+- `InvMenu::createSessionized()` — Sessionize relied on unsessionized InvMenus and only redirected method calls. What sessionized does can be accomplished by using multiple InvMenu instances. It was quite literally multiple InvMenu instances hacked together into one.
+
 ### Removed methods
-- `InvMenu::sessionize()` — Sessionized was an unnecessary feature which had the same effect as creating a cloned `InvMenu` instance for each player. If you'd still like to create sessionized `InvMenu` instances, you may use `InvMenu::createSessionized()` instead of `InvMenu::create()`. Sessionized `InvMenu` instances are just a wrapper around unsessionized ones from now onwards and will _actually_ create a new `InvMenu` instance with copied properties (readonly, listeners etc).
 - `InvMenu::getListener()` — There was no reason to expose the listener.
 - `InvMenu::getInventoryCloseListener()` — Again, no reason to expose the listener.
 

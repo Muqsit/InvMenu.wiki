@@ -147,15 +147,8 @@ $example->sendTo($player);
 ```php
 class Trashcan{
 
-    /** @var InvMenu */
-    private static $menu;
-
-    public static function getTrashcanMenu() : InvMenu{
-        return self::$menu ?? (self::$menu = self::createMenuInstance());
-    }
-
-    private static function createMenuInstance() : InvMenu{
-        return InvMenu::createSessionized(InvMenu::TYPE_CHEST)
+    private static function getTrashMenu() : InvMenu{
+        return InvMenu::create(InvMenu::TYPE_CHEST)
             ->setName("Trash Can")
             ->setInventoryCloseListener(Trashcan::class . "::dispose");
     }

@@ -1,5 +1,5 @@
 ## Index
-(Please do NOT skip the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples#precautions)).
+_Please do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples#precautions)!_
 - [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
 - [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
 - [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)

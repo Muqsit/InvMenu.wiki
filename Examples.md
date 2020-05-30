@@ -1,3 +1,11 @@
+## Index
+(Please do NOT skip the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples#precautions)).
+- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
+- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
+- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)
+- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples#recursive-gui-inventories)
+- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
+
 ## Precautions
 1. Register the `InvMenuHandler` so `InvMenu` can register events.
 ```php
@@ -21,13 +29,6 @@ $menu = InvMenu::create(InvMenu::TYPE_CHEST)
 $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
 $menu->send($player);
 ```
-
-## Index
-- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
-- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
-- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)
-- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples#recursive-gui-inventories)
-- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
 
 ### Simple Hello World GUI
 ```php

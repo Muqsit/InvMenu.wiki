@@ -3,6 +3,7 @@
 - [BedWars](https://github.com/thebigsmileXD/BedWars)
 - [ChestShop](https://github.com/Muqsit/ChestShop)
 - [EasyKits](https://github.com/AndreasHGK/EasyKits)
+- [Gomoku](https://github.com/TungstenVn/Gomoku)
 - [InvSee](https://github.com/BlockHorizons/InvSee)
 - [PiggyAuctions](https://github.com/DaPigGuy/PiggyAuctions)
 - [PiggyCrates](https://github.com/DaPigGuy/PiggyCrates)

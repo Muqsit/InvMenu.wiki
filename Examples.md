@@ -22,7 +22,7 @@ class MyPluginMainFile extends PluginBase{
 ```php
 $menu = InvMenu::create(InvMenu::TYPE_CHEST)
     ->readonly()
-    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPutingIn, SlotChangeAction $action) : void{
+    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPuttingIn, SlotChangeAction $action) : void{
         $player->removeWindow($action->getInventory());
         $player->sendForm(new class() implements Form{});
     });
@@ -35,7 +35,7 @@ $menu->send($player);
 $menu = InvMenu::create(InvMenu::TYPE_CHEST)
     ->readonly()
     ->setName("Click the diamond!")
-    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPutingIn, SlotChangeAction $action) : void{
+    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPuttingIn, SlotChangeAction $action) : void{
         if($itemTakenOut->getId() === ItemIds::DIAMOND){
             $player->removeWindow($action->getInventory());
             $player->sendMessage("Hello, world!");

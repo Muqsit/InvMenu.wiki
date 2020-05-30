@@ -18,6 +18,7 @@ $menu = InvMenu::create(InvMenu::TYPE_CHEST)
     ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPutingIn, SlotChangeAction $action) : void{
         if($itemTakenOut->getId() === ItemIds::DIAMOND){
             $player->removeWindow($action->getInventory());
+            $player->sendMessage("Hello, world!");
         }
     });
 $menu->getInventory()->addItem(ItemFactory::get(ItemIds::DIAMOND));

@@ -7,7 +7,7 @@ _Please do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvM
 - [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
 
 ## Precautions
-1. Register the `InvMenuHandler` so `InvMenu` can register events. Without this, listener-dependent methods such as `InvMenu::readonly()`, `InvMenu::setListener()` and `InvMenu::setInventoryCloseListener()` will not function.
+1. Register the `InvMenuHandler` so `InvMenu` can register events. Without this, listener-dependent methods such as `InvMenu::readonly()` and `InvMenu::setListener()` will not function.
 ```php
 class MyPluginMainFile extends PluginBase{
 

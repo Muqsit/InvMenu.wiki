@@ -6,3 +6,5 @@
 - [InvSee](https://github.com/BlockHorizons/InvSee)
 - [PlayerVaults](https://github.com/Muqsit/PlayerVaults)
 - [TradeGui](https://github.com/FurkanGM/TradeGui)
+
+_Don't find your plugin here? Feel free to request for an addition._

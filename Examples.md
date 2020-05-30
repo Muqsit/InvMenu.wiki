@@ -1,6 +1,4 @@
-## Examples
-
-**BEFORE YOU TEST ANY EXAMPLES...** don't forget to register the `InvMenuHandler` if you haven't already! Example on how to register `InvMenuHandler`:
+**BEFORE TESTING ANY EXAMPLES**, register the `InvMenuHandler`:
 ```php
 class MyPluginMainFile extends PluginBase{
 

@@ -10,6 +10,22 @@ class MyPluginMainFile extends PluginBase{
 }
 ```
 
+### Simple Hello World GUI
+```php
+$menu = InvMenu::create(InvMenu::TYPE_CHEST)
+    ->readonly()
+    ->setName("Click the diamond!")
+    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPutingIn, SlotChangeAction $action) : void{
+        if($itemTakenOut->getId() === ItemIds::DIAMOND){
+            $player->removeWindow($action->getInventory());
+        }
+    });
+$menu->getInventory()->addItem(ItemFactory::get(ItemIds::DIAMOND));
+
+/** @var Player $player */
+$menu->send($player);
+```
+
 ### Server-selector GUI
 ```php
 class ServerSelectorGUI{

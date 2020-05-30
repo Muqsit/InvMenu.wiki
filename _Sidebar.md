@@ -1,3 +1,3 @@
 ## Quick Start
-[Installation]()<br>
-[Examples]()
+[Installation](https://github.com/Muqsit/InvMenu/wiki/Installation)<br>
+[Examples](https://github.com/Muqsit/InvMenu/wiki/Examples)

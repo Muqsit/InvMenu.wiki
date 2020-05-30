@@ -5,6 +5,7 @@
 - [EasyKits](https://github.com/AndreasHGK/EasyKits)
 - [InvSee](https://github.com/BlockHorizons/InvSee)
 - [PiggyAuctions](https://github.com/DaPigGuy/PiggyAuctions)
+- [PiggyCrates](https://github.com/DaPigGuy/PiggyCrates)
 - [PlayerVaults](https://github.com/Muqsit/PlayerVaults)
 - [TradeGui](https://github.com/FurkanGM/TradeGui)
 

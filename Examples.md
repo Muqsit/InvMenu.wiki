@@ -1,4 +1,5 @@
-**BEFORE TESTING ANY EXAMPLES**, register the `InvMenuHandler`:
+## Precautions
+1. Register the `InvMenuHandler` so `InvMenu` can register events.
 ```php
 class MyPluginMainFile extends PluginBase{
 
@@ -9,6 +10,24 @@ class MyPluginMainFile extends PluginBase{
     }
 }
 ```
+2. If you are sending a modal/form UI when a player clicks something in an inventory, remove the inventory from the player before doing so. Or else, the player won't see the form (client-sided behaviour).
+```php
+$menu = InvMenu::create(InvMenu::TYPE_CHEST)
+    ->readonly()
+    ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPutingIn, SlotChangeAction $action) : void{
+        $player->removeWindow($action->getInventory());
+        $player->sendForm(new class() implements Form{});
+    });
+$menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
+$menu->send($player);
+```
+
+## Index
+- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
+- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
+- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)
+- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples#recursive-gui-inventories)
+- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
 
 ### Simple Hello World GUI
 ```php

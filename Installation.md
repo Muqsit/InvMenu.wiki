@@ -8,7 +8,7 @@ pmmp_folder
 ## Installing from pre-compiled `.phar` file
 Pre-compiled `.phar` files can be downloaded from [poggit](https://poggit.pmmp.io/ci/Muqsit/InvMenu/~).
 
-Download the one with the branch named `master` if you are using stable (or if you do not know which branch you are using).<br>
+Download the one with the branch named `master` if you are using the stable PocketMine branch (or if you do not know which branch you are using).<br>
 If you are running PocketMine's development build (API 4.0.0), download the one with the branch named `4.0`.
 
 Place the `.phar` file in your `virions/` directory.

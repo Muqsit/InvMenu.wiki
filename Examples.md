@@ -30,6 +30,7 @@ $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
 $menu->send($player);
 ```
 
+## Examples
 ### Simple Hello World GUI
 ```php
 $menu = InvMenu::create(InvMenu::TYPE_CHEST)

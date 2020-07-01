@@ -33,7 +33,7 @@ $menu->send($player);
 ## Examples
 ### Simple Hello World GUI
 ```php
-$menu = InvMenu::create(InvMenu::TYPE_CHEST)
+$menu = InvMenu::create(InvMenu::TYPE_CHEST) // use TYPE_HOPPER for hopper, TYPE_DOUBLE_CHEST for double chest
     ->readonly()
     ->setName("Click the diamond!")
     ->setListener(function(Player $player, Item $itemTakenOut, Item $itemPuttingIn, SlotChangeAction $action) : void{

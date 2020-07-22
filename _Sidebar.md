@@ -4,3 +4,7 @@
 [Examples](https://github.com/Muqsit/InvMenu/wiki/Examples)<br>
 [Plugins that use InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-plugins-using-InvMenu)<br>
 [Virions that use InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-virions-using-InvMenu)<br>
+
+## Upgrading
+[InvMenu v3.0](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v3.0)<br>
+[InvMenu v4.0](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0)

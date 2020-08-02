@@ -165,19 +165,11 @@ class Example{
 	}
 
 	public function onUseFirstMenu(DeterministicInvMenuTransaction $transaction) : void{
-		$player = $transaction->getPlayer();
-		$action = $transaction->getAction();
-
-		$player->removeWindow($action->getInventory());
-		$this->menu2->send($player);
+		$this->menu2->send($transaction->getPlayer());
 	}
 
 	public function onUseSecondMenu(DeterministicInvMenuTransaction $transaction) : void{
-		$player = $transaction->getPlayer();
-		$action = $transaction->getAction();
-
-		$player->removeWindow($action->getInventory());
-		$this->menu1->send($player);
+		$this->menu1->send($transaction->getPlayer());
 	}
 
 	public function sendTo(Player $player) : void{

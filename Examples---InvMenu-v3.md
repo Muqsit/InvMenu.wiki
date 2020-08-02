@@ -1,10 +1,10 @@
 ## Index
 _Please do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples#precautions)!_
-- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
-- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
-- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)
-- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples#recursive-gui-inventories)
-- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
+- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3#simple-hello-world-gui)
+- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3#server-selector-gui)
+- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3#close-an-inventory-when-player-clicks-an-item)
+- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3#recursive-gui-inventories)
+- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3#trash-can)
 
 ## Precautions
 1. Register the `InvMenuHandler` so `InvMenu` can register events. Without this, listener-dependent methods such as `InvMenu::readonly()` and `InvMenu::setListener()` will not function.

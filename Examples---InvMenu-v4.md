@@ -40,7 +40,7 @@ $menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactio
 	$action = $transaction->getAction();
 
 	$player->removeWindow($action->getInventory());
-	$transaction->discard()->then(function(Player $player) : void{
+	return $transaction->discard()->then(function(Player $player) : void{
 		$player->sendForm(new class() implements Form{});
 	});
 });

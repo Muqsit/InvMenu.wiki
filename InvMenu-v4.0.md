@@ -62,9 +62,9 @@ $menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactio
 	$invTransaction = $transaction->getInventoryTransaction();
 
 	if($itemClicked->getId() === ItemIds::APPLE){
-		return $transaction->process();
+		return $transaction->continue();
 	}
-	return $transaction->cancel();
+	return $transaction->discard();
 });
 ```
 
@@ -106,17 +106,17 @@ $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $t
 
 ## What's new in InvMenu v4.0
 ### The `InvMenuTransactionResult::then()` method
-Allows you to specify a closure that gets triggered after escaping from the even call stack and the client's network stack. This is useful when you need to do something like sending a form to a player (it isn't possible to send a form before or right after closing their inventory).
+Allows you to specify a closure that gets triggered after escaping from the event call stack and the client's network stack. This is useful when you need to do something like sending a form to a player (it isn't possible to send a form before or right after closing their inventory).
 ```php
 $menu = InvMenu::create(InvMenu::TYPE_CHEST);
 $menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactionResult{
 	if($transaction->getItemClicked()->getId() === ItemIds::APPLE){
-		return $transaction->process()->then(function(Player $player) : void{
+		return $transaction->continue()->then(function(Player $player) : void{
 			$player->sendForm(new AppleForm());
 		});
 	}
 
-	return $transaction->cancel()->then(function(Player $player) : void{
+	return $transaction->discard()->then(function(Player $player) : void{
 		$player->sendForm(new FallbackForm());
 	}));
 });

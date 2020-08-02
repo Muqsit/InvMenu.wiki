@@ -35,7 +35,7 @@ $menu->send($player);
 
 // for non-readonly menus
 $menu = InvMenu::create(InvMenu::TYPE_CHEST);
-$menu->setListener(function(DeterministicInvMenuTransaction $transaction) : void{
+$menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactionResult{
 	$player = $transaction->getPlayer();
 	$action = $transaction->getAction();
 
@@ -43,7 +43,7 @@ $menu->setListener(function(DeterministicInvMenuTransaction $transaction) : void
 	$transaction->discard()->then(function(Player $player) : void{
 		$player->sendForm(new class() implements Form{});
 	});
-}));
+});
 $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
 $menu->send($player);
 ```

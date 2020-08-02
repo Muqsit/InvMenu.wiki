@@ -8,4 +8,4 @@
 [InvMenu v3.0](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v3.0)<br>
 [InvMenu v3.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3)<br>
 [InvMenu v4.0](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0)<br>
-[InvMenu v4.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples--InvMenu-v4)
+[InvMenu v4.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4)

@@ -1,10 +1,10 @@
 ## Index
-_Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples#precautions)!_
-- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#simple-hello-world-gui)
-- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples#server-selector-gui)
-- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples#close-an-inventory-when-player-clicks-an-item)
-- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples#recursive-gui-inventories)
-- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples#trash-can)
+_Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#precautions)!_
+- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#simple-hello-world-gui)
+- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#server-selector-gui)
+- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#close-an-inventory-when-player-clicks-an-item)
+- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#recursive-gui-inventories)
+- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
 
 ## Precautions
 1. Register the `InvMenuHandler` before you create `InvMenu` instances.

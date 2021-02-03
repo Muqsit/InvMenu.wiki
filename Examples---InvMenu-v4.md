@@ -7,46 +7,66 @@ _Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wik
 - [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
 
 ## Precautions
-1. Register the `InvMenuHandler` before you create `InvMenu` instances.
-```php
-class MyPluginMainFile extends PluginBase{
+* Register the `InvMenuHandler` before you create `InvMenu` instances.
+  ```php
+  class MyPluginMainFile extends PluginBase{
+  
+  	public function onEnable() : void{
+  		if(!InvMenuHandler::isRegistered()){
+  			InvMenuHandler::register($this);
+  		}
+  	}
+  }
+  ```
+* If you are sending a modal/form UI when a player clicks something in an inventory, remove the inventory and use the `then()` method. Or else, the player won't see the form (client-sided behaviour).
+  ```php
+  $menu = InvMenu::create(InvMenu::TYPE_CHEST);
+  $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
+  	$player = $transaction->getPlayer();
+  	$action = $transaction->getAction();
+  
+  	$player->removeWindow($action->getInventory());
+  	$transaction->then(function(Player $player) : void{
+  		$player->sendForm(new class() implements Form{});
+  	});
+  }));
+  $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
+  $menu->send($player);
+  
+  // for non-readonly menus
+  $menu = InvMenu::create(InvMenu::TYPE_CHEST);
+  $menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactionResult{
+  	$player = $transaction->getPlayer();
+  	$action = $transaction->getAction();
+  
+  	$player->removeWindow($action->getInventory());
+  	return $transaction->discard()->then(function(Player $player) : void{
+  		$player->sendForm(new class() implements Form{});
+  	});
+  });
+  $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
+  $menu->send($player);
+  ```
+* `InvMenu::send()` is asynchronous. Due to the behaviour of bedrock clients, this method doesn't send the inventory soon as it's called. Fake inventories consist of two main portions — the graphic (i.e., the block and the block entity) and the inventory window itself. The graphic is sent first, after which the inventory window is sent several ticks later. This method is also subjected to possible failure in situations such as:
+  * A player logging out in-between receiving the graphic and the container portions
+  * Another call to `InvMenu::send()` before the previous one completed
+  * A plugin cancelling `InventoryOpenEvent`
 
-    public function onEnable() : void{
-        if(!InvMenuHandler::isRegistered()){
-            InvMenuHandler::register($this);
-        }
-    }
-}
-```
-2. If you are sending a modal/form UI when a player clicks something in an inventory, remove the inventory and use the `then()` method. Or else, the player won't see the form (client-sided behaviour).
-```php
-$menu = InvMenu::create(InvMenu::TYPE_CHEST);
-$menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
-	$player = $transaction->getPlayer();
-	$action = $transaction->getAction();
-
-	$player->removeWindow($action->getInventory());
-	$transaction->then(function(Player $player) : void{
-		$player->sendForm(new class() implements Form{});
-	});
-}));
-$menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
-$menu->send($player);
-
-// for non-readonly menus
-$menu = InvMenu::create(InvMenu::TYPE_CHEST);
-$menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactionResult{
-	$player = $transaction->getPlayer();
-	$action = $transaction->getAction();
-
-	$player->removeWindow($action->getInventory());
-	return $transaction->discard()->then(function(Player $player) : void{
-		$player->sendForm(new class() implements Form{});
-	});
-});
-$menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
-$menu->send($player);
-```
+  So, to be careful, catch the failure by passing a third parameter to the method, which is of the type `Closure(bool $success) : void`.
+  ```php
+  /**
+   * @var InvMenu $menu
+   * @var Player $player
+   * @var string|null $name
+   */
+  $menu->send($player, $name, function(bool $success) : void{
+  	if($success){
+  		// menu sent successfully
+  	}else{
+  		// menu failed to send
+  	}
+  });
+  ```
 
 ## Examples
 ### Simple Hello World GUI

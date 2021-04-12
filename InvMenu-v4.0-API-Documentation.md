@@ -1,6 +1,7 @@
 InvMenu is a [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) [virion](https://poggit.github.io/support/virion.html) that provides a simple API to create portable ("fake") inventories and handle inventory transactions happening within.
 
 # Initialization
+If you are new to [virions](https://poggit.github.io/support/virion.html), refer to [Using InvMenu in a plugin](https://github.com/Muqsit/InvMenu/wiki/Using-InvMenu-in-a-plugin) to learn how to setup virions to work with plugins.<br>
 Before a plugin is able to create InvMenus and handle transactions, `InvMenuHandler` must be registered during plugin enable / onEnable.
 ```diff
 final class MyPlugin extends PluginBase{
@@ -162,6 +163,11 @@ $menu->setInventoryCloseListener(function(Player $player, Inventory $inventory) 
 	echo $player->getName(), " closed the inventory!";
 });
 ```
+
+
+# Examples
+Example usage of InvMenu can be found in [InvMenu v4.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4)<br>
+A list of open-source plugins that make use of InvMenu can be found at [https://github.com/Muqsit/InvMenu/wiki/List-of-plugins-using-InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-plugins-using-InvMenu)
 
 
 # Precautions

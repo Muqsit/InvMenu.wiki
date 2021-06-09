@@ -27,7 +27,7 @@ $type = new SingleBlockMenuMetadata(
 InvMenuHandler::registerMenuType($type);
 
 // InvMenu v4.3.0
-InvMenuHandler::getRegistry()->register(self::TYPE_DISPENSER, InvMenuTypeBuilders::BLOCK_FIXED()
+InvMenuHandler::getRegistry()->register(self::TYPE_DISPENSER, InvMenuTypeBuilders::BLOCK_ACTOR_FIXED()
 	->setBlock(BlockFactory::get(Block::DISPENSER))
 	->setBlockActorId("Dispenser")
 	->setSize(9)

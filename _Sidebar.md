@@ -5,10 +5,11 @@
 [Virions that use InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-virions-using-InvMenu)<br>
 
 ## Version References
+[InvMenu v4.3 Changelog and Migration Notes](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.3-Changelog-and-Migration-Notes)<br>
 [InvMenu v4.0 Documentation](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-API-Documentation)<br>
 [InvMenu v4.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4)<br>
-[InvMenu v4.0 Changelog and Migration Notes](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-Changelog-and-Migration-Notes)<br>
 
 ## Older Version References
+[InvMenu v4.0 Changelog and Migration Notes](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-Changelog-and-Migration-Notes)<br>
 [InvMenu v3.0](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v3.0)<br>
 [InvMenu v3.0 Examples](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v3)

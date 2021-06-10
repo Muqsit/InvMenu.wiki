@@ -1,12 +1,12 @@
 ## InvMenu v4.3 Changelog
-InvMenu v4.3 focuses on refactoring `invmenu\metadata` for the purpose of ease in registering custom InvMenu types and gaining more flexibility. The changes made in this version should not affect you if you are not registering custom InvMenu types.
+InvMenu v4.3 focuses on refactoring of `invmenu\metadata` to make registering custom InvMenu types simpler, and gaining more flexibility when dealing with sending graphic portion of an InvMenu type. If you are not registering custom InvMenu types, the changes made in this version will not affect you.
 
 ### Noticeable Changes
 - `InvMenuHandler` is no longer a `MenuMetadata` registry.<br>
     To register custom InvMenu types, use `InvMenuHandler::getRegistry()->register()` instead.
 - `MenuMetadata` has been replaced with `InvMenuType`<br>
     Unlike what `MenuMetadata` was, `InvMenuType` is block-agnostic as not all inventories may be backed by a block.<br>
-    By default, InvMenu comes with three implementations of `InvMenuType` — `BlockFixedInvMenuType`, `BlockActorFixedInvMenuType` and `DoublePairableBlockActorFixedInvMenuType`. As construction of these classes could seem complicated at first, builder patterns have been added for each implementation of `InvMenuType`.
+    By default, InvMenu comes with three implementations of `InvMenuType` — `BlockFixedInvMenuType`, `BlockActorFixedInvMenuType` and `DoublePairableBlockActorFixedInvMenuType`. Constructing these classes may be quite complicated, however each of the three implementations of `InvMenuType`s can be instantiated using built-in builder patterns.
 
 ### Other Changes
 - `InvMenu::getType()` now returns `InvMenuType` rather than `MenuMetadata`

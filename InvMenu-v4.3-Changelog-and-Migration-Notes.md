@@ -3,7 +3,7 @@ InvMenu v4.3 focuses on refactoring of `invmenu\metadata` to make registering cu
 
 ### Noticeable Changes
 - `InvMenuHandler` is no longer a `MenuMetadata` registry.<br>
-    To register custom InvMenu types, use `InvMenuHandler::getRegistry()->register()` instead.
+    To register custom InvMenu types, use `InvMenuHandler::getTypeRegistry()->register()` instead.
 - `MenuMetadata` has been replaced with `InvMenuType`<br>
     Unlike what `MenuMetadata` was, `InvMenuType` is block-agnostic as not all inventories may be backed by a block.<br>
     By default, InvMenu comes with three implementations of `InvMenuType` — `BlockFixedInvMenuType`, `BlockActorFixedInvMenuType` and `DoublePairableBlockActorFixedInvMenuType`. Constructing these classes may be quite complicated, however each of the three implementations of `InvMenuType`s can be instantiated using built-in builder patterns.
@@ -13,7 +13,7 @@ InvMenu v4.3 focuses on refactoring of `invmenu\metadata` to make registering cu
 - `InvMenu::getInventory()` now returns `Inventory` rather than `InvMenuInventory`
 
 ## Migrating from InvMenu <= v4.2.x to InvMenu v4.3.0
-To register a custom InvMenu type, use `InvMenuHandler::getRegistry()->register()` instead.<br>
+To register a custom InvMenu type, use `InvMenuHandler::getTypeRegistry()->register()` instead.<br>
 While you can still create custom implementations of `InvMenuType`, the built-in `InvMenuType`s can be instantiated using builder patterns specified in `InvMenuTypeBuilders`.
 ```php
 // InvMenu <= v4.2.x
@@ -27,7 +27,7 @@ $type = new SingleBlockMenuMetadata(
 InvMenuHandler::registerMenuType($type);
 
 // InvMenu v4.3.0
-InvMenuHandler::getRegistry()->register(self::TYPE_DISPENSER, InvMenuTypeBuilders::BLOCK_ACTOR_FIXED()
+InvMenuHandler::getTypeRegistry()->register(self::TYPE_DISPENSER, InvMenuTypeBuilders::BLOCK_ACTOR_FIXED()
 	->setBlock(BlockFactory::get(Block::DISPENSER))
 	->setBlockActorId("Dispenser")
 	->setSize(9)

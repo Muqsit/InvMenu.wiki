@@ -3,6 +3,7 @@
 [Using in a plugin](https://github.com/Muqsit/InvMenu/wiki/Using-InvMenu-in-a-plugin)<br>
 [Plugins that use InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-plugins-using-InvMenu)<br>
 [Virions that use InvMenu](https://github.com/Muqsit/InvMenu/wiki/List-of-virions-using-InvMenu)<br>
+[Frequently Asked Questions](https://github.com/Muqsit/InvMenu/wiki/Frequently-Asked-Questions)<br>
 
 ## Version References
 [InvMenu v4.3 Changelog and Migration Notes](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.3-Changelog-and-Migration-Notes)<br>

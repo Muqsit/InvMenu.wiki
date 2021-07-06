@@ -1,11 +1,11 @@
-### Why does InvMenu not set blocks and tiles in the world?
+### Why does InvMenu not set blocks and tiles to the world?
 Setting actual blocks and tiles to the world opens room for several loopholes, especially when using InvMenu to implement a menu-driven GUI (such as a shop GUI).
 
   1. Setting actual blocks and tiles to the world overwrites existing blocks and tiles.<br>
      This causes an issue where a manually-placed container in the world (such as a chest or a furnace placed by a player) gets deleted while the menu is in use.
 
   2. Other players can view the block and interact with the tile.<br>
-     It simply doesn't seem right to make the ghost container block / tile visible to players that aren't viewing the inventory.
+     It simply doesn't seem right to make the menu's container block and tile visible or interactable by players that aren't viewing the inventory.
 
   3. The container could be broken.<br>
      Players would be able to break the InvMenu container by hand, or through other means such as causing an explosion. In case of a shop GUI where valuable items such as diamonds are displayed in the container's inventory, a player would have to simply break the chest to win free diamonds.

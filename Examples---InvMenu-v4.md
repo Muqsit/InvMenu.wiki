@@ -23,28 +23,24 @@ _Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wik
   $menu = InvMenu::create(InvMenu::TYPE_CHEST);
   $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
   	$player = $transaction->getPlayer();
-  	$action = $transaction->getAction();
-  
-  	$player->removeWindow($action->getInventory());
+  	$player->removeCurrentWindow();
   	$transaction->then(function(Player $player) : void{
   		$player->sendForm(new class() implements Form{});
   	});
   }));
-  $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
+  $menu->getInventory()->addItem(VanillaItems::APPLE());
   $menu->send($player);
-  
+
   // for non-readonly menus
   $menu = InvMenu::create(InvMenu::TYPE_CHEST);
   $menu->setListener(function(InvMenuTransaction $transaction) : InvMenuTransactionResult{
   	$player = $transaction->getPlayer();
-  	$action = $transaction->getAction();
-  
-  	$player->removeWindow($action->getInventory());
+  	$player->removeCurrentWindow();
   	return $transaction->discard()->then(function(Player $player) : void{
   		$player->sendForm(new class() implements Form{});
   	});
   });
-  $menu->getInventory()->addItem(ItemFactory::get(ItemIds::APPLE));
+  $menu->getInventory()->addItem(VanillaItems::APPLE());
   $menu->send($player);
   ```
 * `InvMenu::send()` is asynchronous. Due to the behaviour of bedrock clients, this method doesn't send the inventory soon as it's called. Fake inventories consist of two main portions — the graphic (i.e., the block and the block entity) and the inventory window itself. The graphic is sent first, after which the inventory window is sent several ticks later. This method is also subjected to possible failure in situations such as:
@@ -72,17 +68,19 @@ _Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wik
 ### Simple Hello World GUI
 ```php
 $menu = InvMenu::create(InvMenu::TYPE_CHEST); // use TYPE_HOPPER for hopper, TYPE_DOUBLE_CHEST for double chest
-$menu->setName("Click the diamond!")
+$menu->setName("Click the diamond!");
 $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
 	$player = $transaction->getPlayer();
-	$itemTakenOut = $transaction->getClickedWith(); // or $transaction->getOut();
+	$itemTakenOut = $transaction->getItemClickedWith(); // or $transaction->getOut();
 
-	if($itemTakenOut->getId() === ItemIds::DIAMOND){
-		$player->removeWindow($action->getInventory());
+	if($itemTakenOut->getId() === VanillaItems::DIAMOND()->getId()){
+		$player->removeCurrentWindow();
+		// on PocketMine-MP API 3, use:
+		//     $player->removeWindow($transaction->getAction()->getInventory());
 		$player->sendMessage("Hello, world!");
 	}
 }));
-$menu->getInventory()->addItem(ItemFactory::get(ItemIds::DIAMOND));
+$menu->getInventory()->addItem(VanillaItems::DIAMOND());
 
 /** @var Player $player */
 $menu->send($player);
@@ -90,146 +88,89 @@ $menu->send($player);
 
 ### Server-selector GUI
 ```php
-class ServerSelectorGUI{
+$menu = InvMenu::create(InvMenu::TYPE_CHEST);
+$menu->setName("Server Selector");
+$menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
+	$player = $transaction->getPlayer();
+	$itemClicked = $transaction->getItemClicked();
 
-	/** @var InvMenu */
-	private $menu;
-
-	public function __construct(string $name){
-		$this->menu = InvMenu::create(InvMenu::TYPE_CHEST)
-			->setName($name)
-			->setListener(InvMenu::readonly(Closure::fromCallable([$this, "onServerSelectorTransaction"])))//you can call class functions this way
-			->setInventoryCloseListener(function(Player $player) : void{
-				$player->sendMessage(TextFormat::GREEN . "You are being transferred...");
-			});
+	$server_tag = $itemClicked->getNamedTag()->getCompoundTag("server");
+	if($server_tag === null){
+		return;
 	}
 
-	public function addServerToList(Item $item, string $address, int $port) : void{
-		$nbt = $item->getNamedTag();
-		$nbt->setString("Server", $address . ":" . $port);
-		$item->setNamedTag($nbt);
-		$this->menu->addItem($item);
-	}
+	$ip = $server_tag->getString("address");
+	$port = $server_tag->getInt("port");
+	$player->transfer($ip, $port);
+}));
 
-	public function onServerSelectorTransaction(DeterministicInvMenuTransaction $transaction) : void{
-		$player = $transaction->getPlayer();
-		$itemClickedOn = $transaction->getItemClicked();
+$item = VanillaItems::APPLE();
+$item->setNamedTag(CompoundTag::create()
+	->setTag("server", CompoundTag::create()
+		->setString("ip", "play.serverip.com")
+		->setInt("port", 19132)
+	));
 
-		$player->transfer(...explode(":", $itemClickedOn->getNamedTag()->getString("Server", "play.onthefallbackserv.er:19132")));
-	}
-
-	public function sendTo(Player $player) : void{
-		$this->menu->send($player);
-	}
-}
-
-$gui = new ServerSelectorGUI("Server Selector");
-$gui->addServerToList(Item::get(Item::DIAMOND_PICKAXE), "play.onmyserverplea.se", 19132);
-$gui->addServerToList(Item::get(Item::IRON), "play.onmyserverplea.se", 19133);
+$inventory = $menu->getInventory();
+$inventory->addItem($item);
 
 /** @var Player $player */
-$gui->sendTo($player);
+$menu->send($player);
 ```
 
 ### Close an inventory when player clicks an item!
 ```php
-class Example{
-
-	/** @var InvMenu */
-	private $menu;
-
-	public function __construct(string $name){
-		$this->menu = InvMenu::create(InvMenu::TYPE_CHEST)
-			->setName($name)
-			->setListener(InvMenu::readonly(Closure::fromCallable([$this, "onTransaction"])));
-		$this->menu->getInventory()->addItem(Item::get(Item::CHEST)->setCustomName(TextFormat::BOLD . TextFormat::RED . 'CLICK ME!' . TextFormat::RESET);
+$menu = InvMenu::create(InvMenu::TYPE_CHEST);
+$menu->setName("Don't steal!");
+$menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
+	if(!$transaction->getOut()->isNull()){
+		$transaction->getPlayer()->removeCurrentWindow();
+		// for PocketMine-MP API 3, use:
+		//     $transaction->getPlayer()->removeWindow($transaction->getAction()->getInventory());
 	}
+}));
 
-	public function onTransaction(DeterministicInvMenuTransaction $transaction) : void{
-		if(!$transaction->getOut()->isNull()){ // getOut() is same as getItemClickedWith()
-			$transaction->getPlayer()->removeWindow($transaction->getAction()->getInventory());
-		}
-	}
+$menu->getInventory()->addItem(VanillaItems::APPLE());
 
-	public function sendTo(Player $player) : void{
-		$this->menu->send($player);
-	}
-}
-
-$example = new Example("Take the chest out of me!");
-
-/** @var Player */
-$example->sendTo($player);
+/** @var Player $player */
+$menu->send($player);
 ```
 
 ### Recursive GUI inventories!
 ```php
-class Example{
+$menu1 = InvMenu::create(InvMenu::TYPE_CHEST);
+$menu1->setName("Menu 1");
+$menu2 = InvMenu::create(InvMenu::TYPE_CHEST);
+$menu2->setName("Menu 2");
 
-	/** @var InvMenu */
-	private $menu1;
+$menu1->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) use($menu2) : void{
+	$menu2->send($transaction->getPlayer());
+}));
+$menu2->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) use($menu1) : void{
+	$menu1->send($transaction->getPlayer());
+}));
 
-	/** @var InvMenu */
-	private $menu2;
-
-	public function __construct(string $menu1name, string $menu2name){
-		$this->menu1 = InvMenu::create(InvMenu::TYPE_CHEST)
-			->setName($menu1name)
- 			->setListener(InvMenu::readonly(Closure::fromCallable([$this, "onUseFirstMenu"])));
-		$this->menu1->getInventory()->addItem(Item::get(Item::DIAMOND)->setCustomName(TextFormat::RED . "Click ME!"));
-
-		$this->menu2 = InvMenu::create(InvMenu::TYPE_CHEST)
-			->setName($menu2name)
-			->setListener(InvMenu::readonly(Closure::fromCallable([$this, "onUseSecondMenu"])));
-		$this->menu2->getInventory()->addItem(Item::get(Item::GOLD_INGOT)->setCustomName(TextFormat::RED . "Click ME!"));
-	}
-
-	public function onUseFirstMenu(DeterministicInvMenuTransaction $transaction) : void{
-		$this->menu2->send($transaction->getPlayer());
-	}
-
-	public function onUseSecondMenu(DeterministicInvMenuTransaction $transaction) : void{
-		$this->menu1->send($transaction->getPlayer());
-	}
-
-	public function sendTo(Player $player) : void{
-		$this->menu1->send($player);
-	}
-}
-
-$example = new Example("Menu #1", "Menu #2");
+$menu1->getInventory()->addItem(VanillaItems::APPLE());
+$menu2->getInventory()->addItem(VanillaItems::STEAK());
 
 /** @var Player $player */
-$example->sendTo($player);
+$menu1->send($player);
 ```
 
 ### Trash Can
 ```php
-class Trashcan{
+$menu = InvMenu::create(InvMenu::TYPE_CHEST);
+$menu->setName("Trash Can - Place Trash Here!");
 
-	private static function getTrashMenu() : InvMenu{
-		return InvMenu::create(InvMenu::TYPE_CHEST)
-			->setName("Trash Can")
-			->setInventoryCloseListener(Closure::fromCallable(Trashcan::class . "::dispose"));
+$menu->setInventoryCloseListener(function(Player $player, Inventory $inventory) : void{
+	$items = 0;
+	foreach($inventory->getContents() as $item){
+		$items += $item->getCount();
 	}
-
-	public static function dispose(Player $player, Inventory $inventory) : void{
-		$items_count = 0;
-		foreach($inventory->getContents() as $item){
-			$items_count += $item->getCount();
-		}
-
-		if($items_count > 0){
-			$inventory->clearAll();
-			$player->sendMessage("You disposed " . $items_count . " items!");
-		}
-	}
-
-	public static function send(Player $player) : void{
-		self::getTrashMenu()->send($player);
-	}
-}
+	$inventory->clearAll();
+	$player->sendMessage("Disposed {$items} item(s)!");
+});
 
 /** @var Player $player */
-Trashcan::send($player);
+$menu->send($player);
 ```

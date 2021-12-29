@@ -71,7 +71,7 @@ $menu = InvMenu::create(InvMenu::TYPE_CHEST); // use TYPE_HOPPER for hopper, TYP
 $menu->setName("Click the diamond!");
 $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
 	$player = $transaction->getPlayer();
-	$itemTakenOut = $transaction->getItemClickedWith(); // or $transaction->getOut();
+	$itemTakenOut = $transaction->getItemClicked(); // or $transaction->getOut();
 
 	if($itemTakenOut->getId() === VanillaItems::DIAMOND()->getId()){
 		$player->removeCurrentWindow();

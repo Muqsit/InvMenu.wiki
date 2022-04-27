@@ -6,7 +6,7 @@ Before a plugin is able to create InvMenus and handle transactions, `InvMenuHand
 ```diff
 final class MyPlugin extends PluginBase{
 
-	public function onEnable() : void{
+	protected function onEnable() : void{
 +		if(!InvMenuHandler::isRegistered()){
 +			InvMenuHandler::register($this);
 +		}
@@ -17,21 +17,30 @@ final class MyPlugin extends PluginBase{
 # Registering a Custom InvMenu Type / Metadata
 InvMenu comes with the following pre-registered InvMenu types out of the box: `InvMenu::TYPE_CHEST`, `InvMenu::TYPE_DOUBLE_CHEST` and `InvMenu::TYPE_HOPPER`.
 
-_Registering an InvMenu type of inventory that hasn't already been pre-registered requires gathering some information about the MCPE protocol. Most of this information can be found in the `network/` directory in PocketMine's source folder._
+_Registering an InvMenu type of inventory that hasn't already been pre-registered requires gathering some information about the MCPE protocol. Most of this information can be found in [PocketMine's BedrockProtocol library](https://github.com/pmmp/BedrockProtocol)._
 
-A MenuMetadata is an object holding information about the type of inventory / GUI such as the block, the tile entity and the inventory type. MenuMetadatas are mapped to an identifier that can be passed to `InvMenu::create()` to create a menu with the given menu metadata. For this reason, each menu metadata must be mapped to a unique identifier.
+InvMenuType objects process how inventories and GUIs are displayed to the client. These objects are mapped to a unique string identifier which can be passed to `InvMenu::create()` to create an InvMenu instance of a given InvMenuType. InvMenu maps `InvMenu::TYPE_CHEST` (`"invmenu::chest"`) to an InvMenuType object that processes how a 27-slot chest inventory is displayed to the client.
 
-To register an inventory that is backed by a tile in-game, a simplified `SingleBlockActorMenuMetadata` exists. For example, if you'd like to register a dispenser menu type, run this during plugin enable / onEnable:
+As the process of creating an InvMenuType object from scratch is rather complex, there are a few helper methods for assistance. [InvMenuTypeRegistry](https://github.com/Muqsit/InvMenu/blob/63220ba739e120515e423eecfa98cdbbbb466ab0/src/muqsit/invmenu/type/InvMenuTypeRegistry.php#L20-#L38) class has a few examples on how these methods are used. To register a dispenser menu type for example, execute this during plugin enable / onEnable:
 ```php
-InvMenuHandler::register(new SingleBlockActorMenuMetadata(
-	"menu_identifier", // identifier
-	9, // number of slots
-	WindowTypes::DISPENSER, // MCPE window type id
-	BlockFactory::get(Block::DISPENSER), // Block
-	"Dispenser" // MCPE tile entity identifier
-));
+// class MyPluginMainClass extends PluginBase {
+public const TYPE_DISPENSER = "my_dispenser_menu";
+
+protected function onEnable() : void{
+	if(!InvMenuHandler::isRegistered()){
+		InvMenuHandler::register($this);
+	}
+
+	InvMenuHandler::getTypeRegistry()->register(self::TYPE_DISPENSER /* identifier */, InvMenuTypeBuilders::BLOCK_ACTOR_FIXED()
+		->setBlock(VanillaBlocks::DISPENSER()) // block type
+		->setSize(9) // number of slots
+		->setBlockActorId("Dispenser") // MCPE tile entity identifier
+		->setNetworkWindowType(WindowTypes::DISPENSER) // MCPE window type id
+	->build());
+}
+// }
 ```
-Once registered, a dispenser menu can be created using `InvMenu::create("menu_identifier")`.
+Once registered, a dispenser menu can be created using `InvMenu::create(MyPluginMainClass::TYPE_DISPENSER)` (or `InvMenu::create("my_dispenser_menu")`).
 
 
 # Creating an InvMenu

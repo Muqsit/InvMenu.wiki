@@ -28,7 +28,7 @@ InvMenuHandler::registerMenuType($type);
 
 // InvMenu v4.3.0
 InvMenuHandler::getTypeRegistry()->register(self::TYPE_DISPENSER, InvMenuTypeBuilders::BLOCK_ACTOR_FIXED()
-	->setBlock(BlockFactory::get(Block::DISPENSER))
+	->setBlock(BlockFactory::getInstance()->get(BlockLegacyIds::DISPENSER, 0))
 	->setBlockActorId("Dispenser")
 	->setSize(9)
 	->setNetworkWindowType(WindowTypes::DISPENSER)

@@ -1,23 +1,13 @@
 ## Index
-_Do **NOT** skip reading the [precautions](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#precautions)!_
-- [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#simple-hello-world-gui)
-- [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#server-selector-gui)
-- [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#close-an-inventory-when-player-clicks-an-item)
-- [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#recursive-gui-inventories)
-- [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
+1. [##Common Pitfalls](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4/_edit#common-pitfalls)
+2. [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#simple-hello-world-gui)
+3. [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#server-selector-gui)
+4. [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#close-an-inventory-when-player-clicks-an-item)
+5. [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#recursive-gui-inventories)
+6. [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
 
-## Precautions
-* Register the `InvMenuHandler` before you create `InvMenu` instances.
-  ```php
-  class MyPluginMainFile extends PluginBase{
-  
-  	public function onEnable() : void{
-  		if(!InvMenuHandler::isRegistered()){
-  			InvMenuHandler::register($this);
-  		}
-  	}
-  }
-  ```
+## ##Common Pitfalls
+* [Register the `InvMenuHandler` before creating `InvMenu` instances](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-API-Documentation#initialization).
 * If you are sending a modal/form UI when a player clicks something in an inventory, remove the inventory and use the `then()` method. Or else, the player won't see the form (client-sided behaviour).
   ```php
   $menu = InvMenu::create(InvMenu::TYPE_CHEST);

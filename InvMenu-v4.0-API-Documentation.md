@@ -181,8 +181,8 @@ A list of open-source plugins that make use of InvMenu can be found at [https://
 
 # Precautions
 - As with any object holding a scoped closure in PHP, a reference to an object may be held for longer than expected. Generally, circular references as such are automatically collected much later (when `/gc` is executed (see it's `Cycles` report) or when `gc_collect_cycles()` is called). You may want to set a `null` transaction handler (or an `InvMenu::readonly()` transaction handler) and a `null` inventory close listener when you are done handling the InvMenu to ensure circular references are not held once the `InvMenu` instance is out of scope.
-```php
-// dispose an InvMenu
-$menu->setListener(InvMenu::readonly() /* or null */);
-$menu->setInventoryCloseListener(null);
-```
+  ```php
+  // dispose an InvMenu
+  $menu->setListener(InvMenu::readonly() /* or null */);
+  $menu->setInventoryCloseListener(null);
+  ```

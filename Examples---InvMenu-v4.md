@@ -1,5 +1,5 @@
-## Index
-1. [##Common Pitfalls](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4/_edit#common-pitfalls)
+## ## Index
+1. [##Common Pitfalls](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4/#common-pitfalls)
 2. [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#simple-hello-world-gui)
 3. [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#server-selector-gui)
 4. [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#close-an-inventory-when-player-clicks-an-item)

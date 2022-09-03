@@ -7,8 +7,8 @@
 6. [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
 
 ## ##Common Pitfalls
-* [Register the `InvMenuHandler` before creating `InvMenu` instances](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-API-Documentation#initialization).
-* If you are sending a modal/form UI when a player clicks something in an inventory, remove the inventory and use the `then()` method. Or else, the player won't see the form (client-sided behaviour).
+* Be sure to **[register the `InvMenuHandler`](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-API-Documentation#initialization)** prior to creating `InvMenu` instances (preferably during plugin startup / onEnable).
+* If you are sending a modal/form UI when a player clicks an item in an inventory, remove the inventory and use the `then()` method. Otherwise, the player won't see the form (client-sided behaviour).
   ```php
   $menu = InvMenu::create(InvMenu::TYPE_CHEST);
   $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
@@ -38,7 +38,7 @@
   * Another call to `InvMenu::send()` before the previous one completed
   * A plugin cancelling `InventoryOpenEvent`
 
-  So, to be careful, catch the failure by passing a third parameter to the method, which is of the type `Closure(bool $success) : void`.
+  You may catch such failures by passing a third parameter to the method, which is of the type `Closure(bool $success) : void`.
   ```php
   /**
    * @var InvMenu $menu
@@ -95,11 +95,10 @@ $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $t
 }));
 
 $item = VanillaItems::APPLE();
-$item->setNamedTag(CompoundTag::create()
-	->setTag("server", CompoundTag::create()
-		->setString("ip", "play.serverip.com")
-		->setInt("port", 19132)
-	));
+$item->getNamedTag()->setTag("server", CompoundTag::create()
+	->setString("ip", "play.serverip.com")
+	->setInt("port", 19132)
+);
 
 $inventory = $menu->getInventory();
 $inventory->addItem($item);

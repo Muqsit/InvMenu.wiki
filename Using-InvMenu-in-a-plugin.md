@@ -9,7 +9,7 @@ pmmp_folder
 |   `-- InvMenu.phar
 ```
 ### In a production environment
-In production environments, it is not necessary or recommended to install the DEVirion plugin or the InvMenu as a virion. These tools are intended for use during development and testing. When deploying your plugin for production, follow these steps:
+In a production environment, [it is not necessary or recommended to install the DEVirion plugin](https://github.com/poggit/devirion/blob/dc938f47da69cfc50a832e4ddf2de322ef87b269/src/poggit/virion/devirion/DEVirion.php#L87) or the InvMenu as a virion. These tools are intended for use during development and testing. When deploying your plugin for production, follow these steps:
 1. Convert your plugin to a PHAR file
 2. Download the InvMenu PHAR file
 3. Inject the virion into your plugin PHAR by running `bin/php7/bin/php path/to/InvMenu.phar path/to/yourplugin.phar`

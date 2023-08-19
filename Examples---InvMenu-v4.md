@@ -1,12 +1,12 @@
-## ## Index
-1. [##Common Pitfalls](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4/#common-pitfalls)
+## Index
+1. [Common Pitfalls](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4/#common-pitfalls)
 2. [Simple Hello World GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#simple-hello-world-gui)
 3. [Server-selector GUI](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#server-selector-gui)
 4. [Close an inventory when player clicks an item!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#close-an-inventory-when-player-clicks-an-item)
 5. [Recursive GUI inventories!](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#recursive-gui-inventories)
 6. [Trash Can](https://github.com/Muqsit/InvMenu/wiki/Examples---InvMenu-v4#trash-can)
 
-## ##Common Pitfalls
+## Common Pitfalls
 * Be sure to **[register the `InvMenuHandler`](https://github.com/Muqsit/InvMenu/wiki/InvMenu-v4.0-API-Documentation#initialization)** prior to creating `InvMenu` instances (preferably during plugin startup / onEnable).
 * If you are sending a modal/form UI when a player clicks an item in an inventory, remove the inventory and use the `then()` method. Otherwise, the player won't see the form (client-sided behaviour).
   ```php
@@ -63,10 +63,8 @@ $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $t
 	$player = $transaction->getPlayer();
 	$itemTakenOut = $transaction->getItemClicked(); // or $transaction->getOut();
 
-	if($itemTakenOut->getId() === VanillaItems::DIAMOND()->getId()){
+	if($itemTakenOut->getTypeId() === ItemTypeIds::DIAMOND){
 		$player->removeCurrentWindow();
-		// on PocketMine-MP API 3, use:
-		//     $player->removeWindow($transaction->getAction()->getInventory());
 		$player->sendMessage("Hello, world!");
 	}
 }));
@@ -114,8 +112,6 @@ $menu->setName("Don't steal!");
 $menu->setListener(InvMenu::readonly(function(DeterministicInvMenuTransaction $transaction) : void{
 	if(!$transaction->getOut()->isNull()){
 		$transaction->getPlayer()->removeCurrentWindow();
-		// for PocketMine-MP API 3, use:
-		//     $transaction->getPlayer()->removeWindow($transaction->getAction()->getInventory());
 	}
 }));
 
